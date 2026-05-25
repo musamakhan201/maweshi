@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: maweshi
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/maweshi}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: ${PORT:${SERVER_PORT:8080}}
+  servlet:
+    context-path: /
+
+management:
+  endpoints:
+    web:
+      base-path: /actuator
+
+jwt:
+  secret: ${JWT_SECRET:maweshi-dev-secret-key-for-jwt-auth!!}
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+logging:
+  level:
+    org.springframework.security: INFO
+    com.maweshi: DEBUG
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+    display-request-duration: true
+  show-actuator: false
+
+ai:
+  model: ${AI_MODEL:gpt-4o-mini}
+  max-tokens: ${AI_MAX_TOKENS:}
+  rate-limit:
+    free-daily-limit: ${AI_FREE_DAILY_LIMIT:20}
+    paid-daily-limit: ${AI_PAID_DAILY_LIMIT:200}
+    premium-daily-limit: ${AI_PREMIUM_DAILY_LIMIT:${AI_PAID_DAILY_LIMIT:200}}
+    zone: ${AI_RATE_LIMIT_ZONE:Asia/Karachi}
+
+subscription:
+  free-animal-limit: ${SUBSCRIPTION_FREE_ANIMAL_LIMIT:10}
+
+cloudinary:
+  url: ${CLOUDINARY_URL:}
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:}
+  api-key: ${CLOUDINARY_API_KEY:}
+  api-secret: ${CLOUDINARY_API_SECRET:}
+  animal-folder: maweshi/animals

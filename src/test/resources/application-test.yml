@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:maweshi-test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+    open-in-view: false
+  flyway:
+    enabled: false
+
+jwt:
+  secret: maweshi-test-secret-key-for-jwt-auth!!
+  expiration-ms: 86400000
+
+subscription:
+  free-animal-limit: 10
+
+ai:
+  model: gpt-4o-mini
+  rate-limit:
+    free-daily-limit: 20
+    premium-daily-limit: 200
+    zone: Asia/Karachi
+
+cloudinary:
+  url: cloudinary://test-key:test-secret@test-cloud
+  animal-folder: maweshi/animals
+
+logging:
+  level:
+    org.springframework.security: WARN
